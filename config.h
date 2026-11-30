@@ -25,8 +25,9 @@ const uint8_t RESTART_WINDOWS = 3;   // supervisor windows with control silent b
 // Ultrasonic doorway sensor
 const float BEAM_CM = 100;           // closer than this = someone in the doorway
 const uint8_t BEAM_SAMPLES = 2;
+const float US_PER_CM = 58.3f;       // round trip at 343 m/s (20 C)
 const float SONAR_MIN_CM = 2;
-const float SONAR_MAX_CM = 400;
+const float SONAR_MAX_CM = 410;      // 400 cm rated range + 10 cm for timing tolerance
 const uint8_t SONAR_BAD_LIMIT = 3;   // bad readings in a row -> sensor fault
 const uint8_t SONAR_GOOD_LIMIT = 10; // good readings in a row -> fault cleared
 

@@ -116,7 +116,7 @@ static void sonarLoop(void*) {
     xSemaphoreTake(echoDone, 0);   // drop a stale echo
     if (!sonarUnplugged) sonarTrigger();
     float cm = -1;
-    if (xSemaphoreTake(echoDone, pdMS_TO_TICKS(ECHO_TIMEOUT_MS)) == pdTRUE) cm = (echoFall - echoRise) / 58.0f;
+    if (xSemaphoreTake(echoDone, pdMS_TO_TICKS(ECHO_TIMEOUT_MS)) == pdTRUE) cm = (echoFall - echoRise) / US_PER_CM;
     bool ok = cm >= SONAR_MIN_CM && cm <= SONAR_MAX_CM;
 
     xSemaphoreTake(statsLock, portMAX_DELAY);

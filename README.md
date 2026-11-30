@@ -23,7 +23,8 @@ MS_02_OGULEDO_101395378/
 ```
 
 The `.ino` file needs the `.h` and `.cpp` files next to it. The folder is a complete
-Arduino sketch folder, because the folder name matches the `.ino` name.
+Arduino sketch folder, because the folder name matches the `.ino` name. If you cloned the GitHub
+repository, rename the folder to `MS_02_OGULEDO_101395378` first, because Arduino needs the names to match.
 
 ## Run it in Wokwi
 

@@ -1,0 +1,87 @@
+Run 2 - Wokwi serial log after the switch-debounce fix (2026-11-29).
+14 switch flips (22.6-28.5 s) each give exactly one event: no 1 ms SWITCH_ON/OFF pairs.
+Serial commands typed before 376 s were not sent (Enter not pressed); from 506 s they were.
+Includes fault injection (u, h, c), the STATS output and two supervisor restarts.
+
+Commands: s=stats  r=reset stats  u=unplug/replug ultrasonic  h=stall sonar task 3 s  c=stall control task 5 s  ?=help
+[     520 ms] control: start in DISARMED (reset reason 1)
+[   22625 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[   23273 ms] ARMED --SWITCH_OFF--> DISARMED (faults 0x0)
+[   23775 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[   24173 ms] ARMED --SWITCH_OFF--> DISARMED (faults 0x0)
+[   24659 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[   25139 ms] ARMED --SWITCH_OFF--> DISARMED (faults 0x0)
+[   25608 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[   26089 ms] ARMED --SWITCH_OFF--> DISARMED (faults 0x0)
+[   26559 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[   27006 ms] ARMED --SWITCH_OFF--> DISARMED (faults 0x0)
+[   27559 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[   28006 ms] ARMED --SWITCH_OFF--> DISARMED (faults 0x0)
+[   28276 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[   28506 ms] ARMED --SWITCH_OFF--> DISARMED (faults 0x0)
+[   41541 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[   43249 ms] ARMED --PIR_HIGH--> ALARM (faults 0x0)
+[   46249 ms] ALARM: PIR_LOW (no change)
+[   53955 ms] ALARM --SWITCH_OFF--> DISARMED (faults 0x0)
+[   54608 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[   56325 ms] ARMED --BEAM--> ALARM (faults 0x0)
+[   78838 ms] ALARM --SWITCH_OFF--> DISARMED (faults 0x0)
+[  145773 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[  156796 ms] ARMED --PIR_HIGH--> ALARM (faults 0x0)
+[  159796 ms] ALARM: PIR_LOW (no change)
+[  159903 ms] ALARM --SWITCH_OFF--> DISARMED (faults 0x0)
+[  173839 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[  189020 ms] ARMED --SWITCH_OFF--> DISARMED (faults 0x0)
+[  231587 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[  310335 ms] ARMED --SWITCH_OFF--> DISARMED (faults 0x0)
+[  345454 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[  348062 ms] ARMED --PIR_HIGH--> ALARM (faults 0x0)
+[  351062 ms] ALARM: PIR_LOW (no change)
+[  376034 ms] ALARM --SWITCH_OFF--> DISARMED (faults 0x0)
+Commands: s=stats  r=reset stats  u=unplug/replug ultrasonic  h=stall sonar task 3 s  c=stall control task 5 s  ?=help
+[  506653 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[  509913 ms] inject: ultrasonic unplugged
+[  510151 ms] ARMED --SONAR_FAULT--> FAULT (faults 0x1)
+[  518860 ms] FAULT --PIR_HIGH--> ALARM (faults 0x1)
+[  521860 ms] ALARM: PIR_LOW (no change)
+[  525317 ms] ALARM --SWITCH_OFF--> FAULT (faults 0x1)
+[  528278 ms] inject: ultrasonic plugged in
+[  529224 ms] FAULT --SONAR_OK--> DISARMED (faults 0x0)
+[  536870 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[  539921 ms] sonar: stalling 3 s (injected)
+[  540520 ms] supervisor: no heartbeat from sonar task
+[  540520 ms] ARMED --TASK_FAULT--> FAULT (faults 0x2)
+[  543520 ms] supervisor: all tasks alive again
+[  543520 ms] FAULT --TASK_OK--> ARMED (faults 0x0)
+[  548867 ms] ARMED --SWITCH_OFF--> DISARMED (faults 0x0)
+---------------- STATS ----------------
+  switch -> outputs          n=30    min=22900   avg=23451   max=24177 us
+  PIR -> outputs             n=4     min=1327    avg=1483    max=1722 us
+  beam -> outputs            n=1     min=105997  avg=105997  max=105997 us
+  control work per event     n=5930  min=20      avg=24      max=462 us
+  output period (20 ms)      n=29537 min=19271   avg=19999   max=20612 us
+  sonar period (100 ms)      n=5877  min=99296   avg=99999   max=100056 us
+  distance 49.7 cm, switch bounces filtered 2240
+  event queue peak 1/16, event drops 0, log drops 0
+  stack unused (bytes of 4096): input=3528 control=2440 output=3336 sonar=2656 supervisor=2672 console=1792
+  free heap 298332 bytes, uptime 591330 ms
+---------------------------------------
+[  609104 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[  611704 ms] control: stalling 5 s (injected)
+[  612520 ms] supervisor: no heartbeat from control task
+[  613520 ms] supervisor: control task stuck, restarting
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+Commands: s=stats  r=reset stats  u=unplug/replug ultrasonic  h=stall sonar task 3 s  c=stall control task 5 s  ?=help
+[  614256 ms] control: start in ARMED (reset reason 3)
+[  614460 ms] ARMED --BEAM--> ALARM (faults 0x0)
+[  627678 ms] ALARM: PIR_HIGH (no change)
+[  630678 ms] ALARM: PIR_LOW (no change)
+[  634478 ms] control: stalling 5 s (injected)
+[  635256 ms] supervisor: no heartbeat from control task
+[  636256 ms] supervisor: control task stuck, restarting
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+Commands: s=stats  r=reset stats  u=unplug/replug ultrasonic  h=stall sonar task 3 s  c=stall control task 5 s  ?=help
+[  636992 ms] control: start in ALARM (reset reason 3)
+[  637198 ms] ALARM: BEAM (no change)

@@ -59,14 +59,15 @@ static void controlLoop(void*) {
       publish({fsm.state, fsm.faults, ev.type, ev.t0, (uint32_t)millis()});
       alarmLatch = fsm.state == ALARM ? LATCH_MAGIC : 0;
     }
-    record(stats.controlExec, nowUs() - start);
-
     if (fsm.state != old)
       logLine("%s --%s--> %s (faults 0x%x)", stateName(old), eventName(ev.type), stateName(fsm.state), fsm.faults);
     else if (fsm.faults != oldFaults)
       logLine("%s: faults 0x%x -> 0x%x after %s", stateName(fsm.state), oldFaults, fsm.faults, eventName(ev.type));
     else if (ev.type != EV_TICK)
       logLine("%s: %s (no change)", stateName(fsm.state), eventName(ev.type));
+
+    // Includes log formatting: it runs before the lower-priority output task can apply the state
+    record(stats.controlExec, nowUs() - start);
   }
 }
 

@@ -8,7 +8,6 @@ Wokwi project: https://wokwi.com/projects/477718463383841793
 
 ```
 MS_02_OGULEDO_101395378/
-├── MS_02_OGULEDO_101395378.pdf   Milestone 2 report
 ├── MS_02_OGULEDO_101395378.ino   Main sketch (sketch.ino in Wokwi): setup() starts the modules
 ├── config.h                      Pins, periods, thresholds, task priorities, queue sizes
 ├── fsm.h / fsm.cpp               State machine and output actions (pure logic, no hardware/RTOS)
@@ -20,7 +19,7 @@ MS_02_OGULEDO_101395378/
 ├── diagram.json                  Wokwi circuit
 ├── test/fsm_test.cpp             Host unit tests for the state machine (37 cases)
 ├── logs/                         Wokwi serial logs of test runs 1-4 (see report section 11)
-└── report/                       report.html (source of the PDF) and wokwi_alarm.png
+└── report/MS_02_OGULEDO_101395378.pdf   Milestone 2 report
 ```
 
 The `.ino` file needs the `.h` and `.cpp` files next to it. The folder is a complete
@@ -73,12 +72,3 @@ c++ -std=c++17 -I.. fsm_test.cpp ../fsm.cpp -o fsm_test && ./fsm_test
 ```
 
 Expected output: `37 passed, 0 failed`.
-
-## Rebuild the PDF
-
-Open `report/report.html` in Chrome and print it to PDF (Letter, no headers and footers). Or run:
-
-```
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
-  --print-to-pdf=MS_02_OGULEDO_101395378.pdf report/report.html
-```

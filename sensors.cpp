@@ -49,28 +49,37 @@ static void inputLoop(void*) {
   for (;;) {
     uint32_t wait = INPUT_POLL_MS;
     if (switchBusy) {
-      uint32_t quiet = (nowUs() - switchLast) / 1000;
-      wait = quiet >= DEBOUNCE_MS ? 0 : DEBOUNCE_MS - quiet;
+      int32_t quiet = (int32_t)(nowUs() - switchLast) / 1000;
+      wait = quiet >= (int32_t)DEBOUNCE_MS ? 0 : DEBOUNCE_MS - (quiet > 0 ? quiet : 0);
     }
     uint32_t bits = 0;
     xTaskNotifyWait(0, UINT32_MAX, &bits, pdMS_TO_TICKS(wait));
     xEventGroupSetBits(heartbeats, HB_INPUT);
     uint32_t now = nowUs();
 
-    // Switch: accept the new level once it has been quiet for DEBOUNCE_MS
-    if (switchBusy && now - switchLast >= DEBOUNCE_MS * 1000) {
-      portENTER_CRITICAL(&mux);
+    // Switch: accept the level once quiet for DEBOUNCE_MS. Check and clear atomically with the ISR,
+    // otherwise an edge between reading the clock and switchLast makes the difference wrap.
+    bool settled = false;
+    uint32_t first = 0, edges = 0;
+    portENTER_CRITICAL(&mux);
+    if (switchBusy && (int32_t)(nowUs() - switchLast) >= (int32_t)(DEBOUNCE_MS * 1000)) {
+      settled = true;
       switchBusy = false;
-      uint32_t first = switchFirst, edges = switchEdges;
-      portEXIT_CRITICAL(&mux);
+      first = switchFirst;
+      edges = switchEdges;
+    }
+    bool busy = switchBusy;
+    portEXIT_CRITICAL(&mux);
+
+    if (settled) {
       bool level = readSwitchOn();
       uint32_t burst = edges - edgesSeen;
       edgesSeen = edges;
       uint32_t extra = (level != sw) ? burst - 1 : burst;
       if (extra) { xSemaphoreTake(statsLock, portMAX_DELAY); stats.bounces += extra; xSemaphoreGive(statsLock); }
       if (level != sw) { sw = level; postEvent(sw ? EV_SWITCH_ON : EV_SWITCH_OFF, first); }
-    } else if (!switchBusy && readSwitchOn() != sw) {
-      sw = !sw;   // polling backstop for a missed interrupt
+    } else if (!busy && !(bits & BIT_SWITCH) && readSwitchOn() != sw && !switchBusy) {
+      sw = !sw;   // polling backstop: only on a quiet wake with no switch edge pending
       postEvent(sw ? EV_SWITCH_ON : EV_SWITCH_OFF, now);
     }
 

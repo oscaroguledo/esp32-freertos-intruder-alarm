@@ -19,7 +19,8 @@ MS_02_OGULEDO_101395378/
 ├── monitor.cpp                   Logging, statistics, supervisor task, serial console task
 ├── diagram.json                  Wokwi circuit
 ├── test/fsm_test.cpp             Host unit tests for the state machine (37 cases)
-└── report/report.html            Source of the PDF report
+├── logs/                         Wokwi serial logs of test runs 1-4 (see report section 11)
+└── report/                       report.html (source of the PDF) and wokwi_alarm.png
 ```
 
 The `.ino` file needs the `.h` and `.cpp` files next to it. The folder is a complete

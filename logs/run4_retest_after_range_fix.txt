@@ -1,0 +1,21 @@
+Run 4 - Wokwi re-test after the ultrasonic range fix (2026-11-29).
+B1: 101 cm then 99 cm -> BEAM only at 40227 ms. B2: 400 cm for 27 s (58.9-86.1 s), no SONAR_FAULT.
+S1: PIR then switch OFF 1.07 s later -> DISARMED. S2: 'u' then PIR 1.8 s later -> ALARM (degraded).
+
+Commands: s=stats  r=reset stats  u=unplug/replug ultrasonic  h=stall sonar task 3 s  c=stall control task 5 s  ?=help
+[     520 ms] control: start in DISARMED (reset reason 1)
+[   20225 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[   40227 ms] ARMED --BEAM--> ALARM (faults 0x0)
+[   46006 ms] ALARM --SWITCH_OFF--> DISARMED (faults 0x0)
+[   58858 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[   86089 ms] ARMED --SWITCH_OFF--> DISARMED (faults 0x0)
+[  107959 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[  109883 ms] ARMED --PIR_HIGH--> ALARM (faults 0x0)
+[  110956 ms] ALARM --SWITCH_OFF--> DISARMED (faults 0x0)
+[  112883 ms] DISARMED: PIR_LOW (no change)
+[  128925 ms] DISARMED --SWITCH_ON--> ARMED (faults 0x0)
+[  136445 ms] inject: ultrasonic unplugged
+[  136751 ms] ARMED --SONAR_FAULT--> FAULT (faults 0x1)
+[  138533 ms] FAULT --PIR_HIGH--> ALARM (faults 0x1)
+[  141533 ms] ALARM: PIR_LOW (no change)
+[  144289 ms] ALARM --SWITCH_OFF--> FAULT (faults 0x1)

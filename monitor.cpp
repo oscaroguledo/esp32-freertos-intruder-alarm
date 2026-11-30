@@ -54,7 +54,7 @@ static void supervisorLoop(void*) {
 
     // Control silent: force safe FAULT outputs, then restart (switch decides the mode on boot)
     if (!(missing & HB_CONTROL)) { controlSilent = 0; continue; }
-    if (controlSilent++ == 0) publish({FAULT, F_TASK, EV_TASK_FAULT, nowUs(), millis()});
+    if (controlSilent++ == 0) publish({FAULT, F_TASK, EV_TASK_FAULT, nowUs(), (uint32_t)millis()});
     if (controlSilent >= RESTART_WINDOWS) {
       logLine("supervisor: control task stuck, restarting");
       vTaskDelay(pdMS_TO_TICKS(200));

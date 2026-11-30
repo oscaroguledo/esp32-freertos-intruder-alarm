@@ -38,7 +38,7 @@ static bool restartedInAlarm() {
 static void controlLoop(void*) {
   Fsm fsm;
   fsmInit(fsm, readSwitchOn(), readPir(), restartedInAlarm(), millis());
-  publish({fsm.state, fsm.faults, EV_TICK, nowUs(), millis()});
+  publish({fsm.state, fsm.faults, EV_TICK, nowUs(), (uint32_t)millis()});
   logLine("control: start in %s (reset reason %d)", stateName(fsm.state), (int)esp_reset_reason());
 
   Event ev;
@@ -56,7 +56,7 @@ static void controlLoop(void*) {
     State old = fsm.state;
     uint8_t oldFaults = fsm.faults;
     if (fsmStep(fsm, ev.type, millis())) {
-      publish({fsm.state, fsm.faults, ev.type, ev.t0, millis()});
+      publish({fsm.state, fsm.faults, ev.type, ev.t0, (uint32_t)millis()});
       alarmLatch = fsm.state == ALARM ? LATCH_MAGIC : 0;
     }
     record(stats.controlExec, nowUs() - start);

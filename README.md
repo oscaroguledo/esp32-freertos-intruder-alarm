@@ -1,5 +1,12 @@
 # MS_02_OGULEDO_101395378: ESP32 Intruder Alarm on FreeRTOS
 
+[![C++](https://img.shields.io/badge/C%2B%2B-Arduino-00599C?logo=cplusplus&logoColor=white)](https://docs.arduino.cc/language-reference/)
+[![FreeRTOS](https://img.shields.io/badge/FreeRTOS-6%20tasks-3E8E41)](https://www.freertos.org/)
+[![Arduino](https://img.shields.io/badge/Arduino-ESP32%20core-00878F?logo=arduino&logoColor=white)](https://github.com/espressif/arduino-esp32)
+[![ESP32](https://img.shields.io/badge/ESP32-DevKitC%20V4-E7352C?logo=espressif&logoColor=white)](https://www.espressif.com/en/products/socs/esp32)
+[![Wokwi](https://img.shields.io/badge/Simulated%20in-Wokwi-6C3FC5)](https://wokwi.com/projects/477718463383841793)
+[![Tests](https://img.shields.io/badge/unit%20tests-37%20passing-2EA44F)](test/fsm_test.cpp)
+
 EGEN5201F Milestone 2. Oscar Oguledo (101395378).
 
 Wokwi project: https://wokwi.com/projects/477718463383841793
